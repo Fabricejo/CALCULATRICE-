@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Calc — calculatrice universelle</title>
+<title>FJ Calcul</title>
 <meta name="theme-color" content="#14131A">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Calc">
+<meta name="apple-mobile-web-app-title" content="FJ Calcul">
 <style>
   :root{
     --bg:#14131A;
@@ -135,7 +135,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand"><span class="led" id="led"></span>Calc</div>
+    <div class="brand"><span class="led" id="led"></span>FJ Calcul</div>
     <button class="mode-toggle" id="modeToggle">deg</button>
   </div>
 
@@ -146,7 +146,7 @@
 
   <div class="pad" id="pad">
     <button class="key func" data-action="clear">AC</button>
-    <button class="key func" data-action="negate">±</button>
+    <button class="key func" data-action="backspace">⌫</button>
     <button class="key func" data-action="percent">%</button>
     <button class="key op" data-action="op" data-op="÷">÷</button>
 
@@ -165,7 +165,8 @@
     <button class="key" data-num="3">3</button>
     <button class="key op" data-action="op" data-op="+">+</button>
 
-    <button class="key zero" data-num="0" style="grid-column:span 2;">0</button>
+    <button class="key func" data-action="negate">±</button>
+    <button class="key zero" data-num="0">0</button>
     <button class="key" data-action="decimal">,</button>
     <button class="key equals" data-action="equals">=</button>
   </div>
@@ -242,6 +243,12 @@
     render();
   }
 
+  function backspace(){
+    if(justEvaluated){ clearAll(); return; }
+    current = current.length > 1 ? current.slice(0,-1) : '0';
+    render();
+  }
+
   function clearAll(){
     current = '0'; previous = null; operator = null; expression=''; justEvaluated=false;
     render();
@@ -266,6 +273,7 @@
     const action = btn.dataset.action;
     if(action === 'decimal'){ inputDigit(','); return; }
     if(action === 'clear'){ clearAll(); return; }
+    if(action === 'backspace'){ backspace(); return; }
     if(action === 'negate'){ negate(); return; }
     if(action === 'percent'){ percent(); return; }
     if(action === 'op'){ chooseOperator(btn.dataset.op); return; }
@@ -281,10 +289,7 @@
     else if(e.key === '/'){ e.preventDefault(); chooseOperator('÷'); }
     else if(e.key === 'Enter' || e.key === '='){ compute(); }
     else if(e.key === 'Escape'){ clearAll(); }
-    else if(e.key === 'Backspace'){
-      current = current.length > 1 ? current.slice(0,-1) : '0';
-      render();
-    }
+    else if(e.key === 'Backspace'){ backspace(); }
   });
 
   render();

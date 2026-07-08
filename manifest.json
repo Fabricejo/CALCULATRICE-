@@ -1,6 +1,6 @@
 {
-  "name": "Calc — calculatrice universelle",
-  "short_name": "Calc",
+  "name": "FJ Calcul",
+  "short_name": "FJ Calcul",
   "description": "Une calculatrice simple, rapide et installable sur n'importe quel appareil.",
   "start_url": "./index.html",
   "scope": "./",
