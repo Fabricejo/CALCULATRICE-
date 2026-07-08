@@ -2,7 +2,7 @@
 
 Une calculatrice simple, rapide et installable — sur téléphone, tablette ou ordinateur, sans passer par un store d'applications.
 
-**[Voir la démo en ligne](#)** ← remplace ce lien par ton URL GitHub Pages une fois activée (`https://tonpseudo.github.io/calculatrice/`)
+**[Voir la démo en ligne](https://fabricejo.github.io/CALCULATRICE-/)**
 
 ## Fonctionnalités
 
